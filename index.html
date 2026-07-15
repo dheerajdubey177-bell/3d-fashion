@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHEERAJ | 3D Fashion Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style3d.css">
+</head>
+<body>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-inner">
+            <div class="loader-name">DHEERAJ</div>
+            <div class="loader-sub">3D Fashion Experience</div>
+            <div class="loader-bar"><div class="loader-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- 3D Canvas (Fixed Background) -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Progress Bar -->
+    <div id="progress"><div id="progress-fill"></div></div>
+
+    <!-- Nav -->
+    <nav id="nav">
+        <div class="nav-name">DHEERAJ</div>
+        <div class="nav-outfit" id="current-outfit">FORMAL SUIT</div>
+    </nav>
+
+    <!-- Scroll Sections (Overlays) -->
+    <div id="scroll-container">
+
+        <!-- Hero -->
+        <section class="scroll-section" data-outfit="0">
+            <div class="panel hero-panel">
+                <div class="hero-label anim">FASHION SPECIALIST</div>
+                <h1 class="hero-title anim">DHEERAJ</h1>
+                <p class="hero-tag anim">Scroll to explore the collections</p>
+                <div class="scroll-hint anim">
+                    <div class="scroll-arrow"></div>
+                    <span>SCROLL DOWN</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Look 1: Formal -->
+        <section class="scroll-section" data-outfit="0">
+            <div class="panel side-right">
+                <div class="outfit-num anim">01</div>
+                <div class="outfit-label anim">THE COLLECTION</div>
+                <h2 class="outfit-title anim">Power Suit</h2>
+                <p class="outfit-desc anim">Navy blue three-piece suit. Italian wool. Tailored to perfection for the modern gentleman.</p>
+                <div class="outfit-tags anim">
+                    <span>Tailored</span><span>Navy</span><span>Wool</span>
+                </div>
+                <div class="outfit-price anim">₹45,000</div>
+            </div>
+        </section>
+
+        <!-- Transition section (camera rotates) -->
+        <section class="scroll-section spacer" data-outfit="1"></section>
+
+        <!-- Look 2: Streetwear -->
+        <section class="scroll-section" data-outfit="1">
+            <div class="panel side-left">
+                <div class="outfit-num anim">02</div>
+                <div class="outfit-label anim">URBAN EDGE</div>
+                <h2 class="outfit-title anim">Street King</h2>
+                <p class="outfit-desc anim">Black leather jacket over white tee. Raw city energy meets effortless cool.</p>
+                <div class="outfit-tags anim">
+                    <span>Leather</span><span>Black</span><span>Urban</span>
+                </div>
+                <div class="outfit-price anim">₹28,000</div>
+            </div>
+        </section>
+
+        <!-- Transition -->
+        <section class="scroll-section spacer" data-outfit="2"></section>
+
+        <!-- Look 3: Ethnic -->
+        <section class="scroll-section" data-outfit="2">
+            <div class="panel side-right">
+                <div class="outfit-num anim">03</div>
+                <div class="outfit-label anim">HERITAGE</div>
+                <h2 class="outfit-title anim">Royal Sherwani</h2>
+                <p class="outfit-desc anim">Royal blue sherwani with gold zardozi embroidery. Centuries of Indian craftsmanship.</p>
+                <div class="outfit-tags anim">
+                    <span>Sherwani</span><span>Gold</span><span>Royal</span>
+                </div>
+                <div class="outfit-price anim">₹65,000</div>
+            </div>
+        </section>
+
+        <!-- Transition -->
+        <section class="scroll-section spacer" data-outfit="3"></section>
+
+        <!-- Look 4: Summer -->
+        <section class="scroll-section" data-outfit="3">
+            <div class="panel side-left">
+                <div class="outfit-num anim">04</div>
+                <div class="outfit-label anim">RESORT WEAR</div>
+                <h2 class="outfit-title anim">Linen Luxe</h2>
+                <p class="outfit-desc anim">Beige linen suit, open collar. Made for Mediterranean sunsets and rooftop cocktails.</p>
+                <div class="outfit-tags anim">
+                    <span>Linen</span><span>Beige</span><span>Summer</span>
+                </div>
+                <div class="outfit-price anim">₹32,000</div>
+            </div>
+        </section>
+
+        <!-- Transition -->
+        <section class="scroll-section spacer" data-outfit="4"></section>
+
+        <!-- Look 5: Winter -->
+        <section class="scroll-section" data-outfit="4">
+            <div class="panel side-right">
+                <div class="outfit-num anim">05</div>
+                <div class="outfit-label anim">NOIR COLLECTION</div>
+                <h2 class="outfit-title anim">Dark Overcoat</h2>
+                <p class="outfit-desc anim">Charcoal turtleneck with tailored overcoat. A cinematic look for those who own the night.</p>
+                <div class="outfit-tags anim">
+                    <span>Overcoat</span><span>Charcoal</span><span>Noir</span>
+                </div>
+                <div class="outfit-price anim">₹38,000</div>
+            </div>
+        </section>
+
+        <!-- Final -->
+        <section class="scroll-section" data-outfit="4">
+            <div class="panel center-panel">
+                <div class="hero-label anim">BOOK A SESSION</div>
+                <h2 class="hero-title anim" style="font-size:4rem;">Get In<br>Touch</h2>
+                <a href="mailto:dheeraj@fashion.com" class="cta-btn anim">Contact Me</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+        }
+    }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script type="module" src="scene3d.js"></script>
+</body>
+</html>
